@@ -45,12 +45,13 @@ Desktop-AI-Assistant/
 ├── package-lock.json
 ├── .gitignore
 └── README.md
+
 🚀 How to Run
 1. Clone the repository
 git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Desktop-AI-Assistant
+cd Desktop-AI-Assistant                                                                                                                                                   
 2. Install dependencies
-npm install
+npm install                                                                                                                                                                 
 3. Add your Gemini API key
 Create a .env file in the project folder:
 
@@ -61,7 +62,7 @@ Never upload your .env file or API key to GitHub.
 node server.js
 The backend will run at:
 
-http://localhost:3000
+http://localhost:3000                                                                                                                                                              
 5. Open the assistant
 Open index.html in your browser and start chatting.
 
@@ -71,7 +72,7 @@ The Gemini API key is loaded from the .env file and should never be committed to
 Recommended .gitignore:
 
 .env
-node_modules/
+node_modules/                                                                                                                                                                 
 🔮 Future Improvements
 🎤 Improved voice recognition
 
