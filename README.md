@@ -1,42 +1,32 @@
-md
+# 🤖 Desktop AI Assistant
 
+A smart AI assistant built using HTML, CSS, JavaScript, Node.js, Express.js and Google Gemini API.
 
-🤖 Desktop AI Assistant
-A smart AI assistant built with HTML, CSS, JavaScript, Node.js, Express, and Google Gemini API.
+## ✨ Features
 
-✨ Features
-💬 AI-powered chat
+- 💬 AI-powered chat
+- ⚡ Real-time responses using Google Gemini API
+- 🎤 Voice input using Web Speech API
+- 🔊 Text-to-Speech responses
+- ⌨️ Enter key support
+- 🎨 Clean and simple chat interface
+- 🔐 Secure API key using environment variables
 
-⚡ Real-time responses using Gemini API
+## 🛠️ Technologies Used
 
-🎨 Clean and responsive chat interface
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Express.js
+- Google Gemini API
+- Web Speech API
+- dotenv
+- CORS
 
-⌨️ Enter key support for sending messages
+## 📁 Project Structure
 
-🎤 Voice input support (experimental)
-
-🔐 API key stored securely using environment variables
-
-🛠️ Technologies Used
-HTML
-
-CSS
-
-JavaScript
-
-Node.js
-
-Express.js
-
-Google Gemini API
-
-dotenv
-
-CORS
-
-📁 Project Structure
 Desktop-AI-Assistant/
-│
 ├── index.html
 ├── style.css
 ├── script.js
@@ -46,45 +36,87 @@ Desktop-AI-Assistant/
 ├── .gitignore
 └── README.md
 
-🚀 How to Run
-1. Clone the repository
+## 🎤 Voice Assistant
+
+The assistant supports voice interaction using the Web Speech API.
+
+🎤 Voice Input → 🗣️ Speech Recognition → 📝 Speech to Text → 🤖 Gemini AI → 💬 AI Response → 🔊 Text to Speech
+
+## 🚀 How to Run
+
+### 1. Clone the Repository
+
 git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Desktop-AI-Assistant                                                                                                                                                   
-2. Install dependencies
-npm install                                                                                                                                                                 
-3. Add your Gemini API key
-Create a .env file in the project folder:
+
+cd Desktop-AI-Assistant
+
+### 2. Install Dependencies
+
+npm install
+
+### 3. Add Gemini API Key
+
+Create a .env file in the project folder.
 
 GEMINI_API_KEY=your_api_key_here
-Never upload your .env file or API key to GitHub.
 
-4. Start the server
+⚠️ Never upload your .env file or API key to GitHub.
+
+### 4. Start the Server
+
 node server.js
-The backend will run at:
 
-http://localhost:3000                                                                                                                                                              
-5. Open the assistant
-Open index.html in your browser and start chatting.
+The server will run on:
 
-🔒 Security
-The Gemini API key is loaded from the .env file and should never be committed to GitHub.
+http://localhost:3000
+
+### 5. Open the Assistant
+
+Open http://localhost:3000 in your browser.
+
+Allow microphone permission to use the voice feature.
+
+## 🔒 Security
+
+The Gemini API key is stored in the .env file and should never be uploaded to GitHub.
 
 Recommended .gitignore:
 
 .env
-node_modules/                                                                                                                                                                 
-🔮 Future Improvements
-🎤 Improved voice recognition
+node_modules/
 
-🔊 Text-to-speech responses
+## 🔮 Future Improvements
 
-🖥️ Desktop automation commands
+- 🖥️ Desktop automation
+- 🌐 Web search integration
+- 🕐 Time and date commands
+- 🧠 Conversation memory
+- 🎤 Improved voice recognition
+- 🔊 Better and more natural voice responses
+- ⚙️ Custom voice commands
+- 🎨 Advanced UI and animations
+- 📱 Improved responsive design
 
-🕐 Time and date commands
+## 📌 Project Status
 
-🌐 Web search integration
+### ✅ Completed
 
-🧠 Conversation memory
+- AI chat
+- Gemini API integration
+- Voice input
+- Web Speech API
+- Speech recognition
+- Text-to-Speech
+- Express backend
+- Basic responsive interface
+- Secure API key handling
 
-🎨 More advanced UI
+### 🚧 Planned
+
+- Desktop automation
+- Web search
+- Conversation memory
+- Custom commands
+- Advanced voice features
+- Advanced UI
 
