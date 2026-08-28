@@ -3,7 +3,6 @@ const userInput = document.getElementById("userInput");
 const chatBox = document.getElementById("chatBox");
 const micBtn = document.getElementById("micBtn");
 
-
 // ================= SEND MESSAGE =================
 
 sendBtn.addEventListener("click", sendMessage);
@@ -14,60 +13,43 @@ userInput.addEventListener("keydown", function (event) {
     }
 });
 
-
 async function sendMessage() {
 
     const text = userInput.value.trim();
 
-    if (text === "") {
-        return;
-    }
+    if (text === "") return;
 
-    // Show user's message
     const userMessage = document.createElement("div");
     userMessage.className = "message user";
     userMessage.innerText = text;
-
     chatBox.appendChild(userMessage);
 
     userInput.value = "";
 
-    // Show thinking message
     const botMessage = document.createElement("div");
     botMessage.className = "message bot";
     botMessage.innerText = "Thinking... 🤔";
-
     chatBox.appendChild(botMessage);
 
     chatBox.scrollTop = chatBox.scrollHeight;
-
 
     try {
 
         const response = await fetch("http://localhost:3000/chat", {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 message: text
             })
         });
 
-
-        if (!response.ok) {
-            throw new Error("Server error");
-        }
-
-
         const data = await response.json();
 
         botMessage.innerText = data.reply;
 
-        chatBox.scrollTop = chatBox.scrollHeight;
-
+        speak(data.reply);
 
     } catch (error) {
 
@@ -80,20 +62,17 @@ async function sendMessage() {
 
 
 
-// ================= MICROPHONE =================
+// ================= MIC =================
+
+// ================= MIC =================
 
 const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
-
 if (!SpeechRecognition) {
 
-    console.log("Speech recognition not supported.");
-
-    micBtn.addEventListener("click", () => {
-        alert("Speech recognition Chrome vich available nahi hai.");
-    });
+    console.error("Speech Recognition Chrome vich supported nahi hai.");
 
 } else {
 
@@ -103,61 +82,115 @@ if (!SpeechRecognition) {
     recognition.continuous = false;
     recognition.interimResults = false;
 
+    let isListening = false;
 
-    // Mic button
-    micBtn.addEventListener("click", () => {
+    micBtn.addEventListener("click", async function () {
 
-        console.log("MIC STARTED 🎤");
-
-        micBtn.innerText = "🔴";
+        console.log("🎤 MIC BUTTON CLICKED");
 
         try {
-            recognition.start();
-        } catch (error) {
-            console.log("Mic already running");
-        }
 
+            // First request microphone permission
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+
+            console.log("✅ Microphone permission granted");
+
+            // Stop test stream
+            stream.getTracks().forEach(track => track.stop());
+
+            if (!isListening) {
+
+                recognition.start();
+
+            }
+
+        } catch (error) {
+
+            console.error("❌ MICROPHONE ERROR:", error);
+
+            alert(
+                "Microphone access nahi mil reha.\n\n" +
+                "Chrome te Windows microphone permission check karo."
+            );
+        }
     });
 
+    recognition.onstart = function () {
 
-    // Mic started
-    recognition.onstart = () => {
+        isListening = true;
 
-        console.log("Listening... 🎤");
+        console.log("🎤 LISTENING...");
 
         micBtn.innerText = "🔴";
     };
 
-
-    // Voice result
-    recognition.onresult = (event) => {
+    recognition.onresult = function (event) {
 
         const text =
             event.results[0][0].transcript;
 
-        console.log("You said:", text);
+        console.log("🗣️ YOU SAID:", text);
 
         userInput.value = text;
 
         micBtn.innerText = "🎤";
+
+        // Automatically send voice message
+        sendMessage();
     };
 
+    recognition.onerror = function (event) {
 
-    // Mic error
-    recognition.onerror = (event) => {
+        console.error("❌ MIC ERROR:", event.error);
 
-        console.log("MIC ERROR:", event.error);
+        micBtn.innerText = "🎤";
+
+        isListening = false;
+
+        if (event.error === "not-allowed") {
+
+            alert(
+                "Microphone permission denied.\n" +
+                "Chrome + Windows microphone permission ON karo."
+            );
+        }
+
+        if (event.error === "no-speech") {
+
+            console.log("Koi speech detect nahi hoi.");
+        }
+    };
+
+    recognition.onend = function () {
+
+        console.log("🎤 MIC STOPPED");
+
+        isListening = false;
 
         micBtn.innerText = "🎤";
     };
+}
+        
 
+// ================= TEXT TO SPEECH =================
 
-    // Mic stopped
-    recognition.onend = () => {
+function speak(text) {
 
-        console.log("MIC STOPPED");
+    if (!("speechSynthesis" in window)) {
+        return;
+    }
 
-        micBtn.innerText = "🎤";
-    };
+    window.speechSynthesis.cancel();
 
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-IN";
+    speech.rate = 1;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
 }
